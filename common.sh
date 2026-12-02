@@ -10,6 +10,7 @@ N="\e[0m"
 SCRIPT_DIR=$(pwd)
 START_TIME=$(date "+%s")
 MONGODB_HOST=mongodb.manisrilabs.online
+MYSQL_HOST=mysql.manisrilabs.online
 
 mkdir -p $LOGS_FOLDER
 
@@ -44,6 +45,19 @@ nodejs_setup(){
 
     npm install &>>$LOGS_FILE
     VALIDATE $? "Installing nodejs dependencies"
+}
+
+java_setup(){
+    dnf install maven -y &>>$LOGS_FILE
+    VALIDATE $? "Installing maven"
+
+    cd /app 
+    mvn clean package &>>$LOGS_FILE
+    VALIDATE $? "Building ${app_name} service"
+
+    mv target/${app_name}-1.0.jar ${app_name}.jar 
+    VALIDATE $? "Renaming ${app_name} jar file"
+
 }
 
 app_setup(){
