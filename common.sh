@@ -60,6 +60,16 @@ java_setup(){
 
 }
 
+python_setup(){
+    dnf install python3 gcc python3-devel -y &>>$LOGS_FILE
+    VALIDATE $? "Installing Python3 and dependencies"
+
+    cd /app 
+    pip3 install -r requirements.txt &>>$LOGS_FILE
+    VALIDATE $? "Installing python dependencies"
+
+}
+
 app_setup(){
 
     id roboshop &>>$LOGS_FILE
@@ -98,6 +108,7 @@ systemd_setup() {
     VALIDATE $? "Starting AND enabling $app_name service"
 
 }
+
 
 app_restart() {
     systemctl restart $app_name
